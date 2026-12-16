@@ -152,6 +152,11 @@ To uninstall app, user can follow below steps:
 
 RELEASE NOTES
 -------------
+Version 1.3.6 (December 2026)
+* Added `python.required` to the modular input and REST handlers for Splunk Cloud compatibility.
+* Upgraded bundled Python libraries (splunktaucclib, solnlib, requests, urllib3, etc.) for Python 3.13 compatibility.
+* Fixed proxy support in the OAuth handler.
+
 Version 1.3.5 (December 2024)
 * Splunk-python-sdk updated to the latest version.
 
