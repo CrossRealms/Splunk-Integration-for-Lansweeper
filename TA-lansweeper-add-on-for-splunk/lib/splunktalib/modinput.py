@@ -1,9 +1,21 @@
-# SPDX-FileCopyrightText: 2020 Splunk Inc.
 #
-# SPDX-License-Identifier: Apache-2.0
+# Copyright 2021 Splunk Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
 
-import sys
 import subprocess
+import sys
 import traceback
 
 import splunktalib.splunk_platform as sp
@@ -52,7 +64,7 @@ def _parse_modinput_configs(root, outer_block, inner_block):
     confs = root.getElementsByTagName(outer_block)
     if not confs:
         log.logger.error("Invalid config, missing %s section", outer_block)
-        raise Exception("Invalid config, missing %s section".format(outer_block))
+        raise Exception(f"Invalid config, missing {outer_block} section")
 
     configs = []
     stanzas = confs[0].getElementsByTagName(inner_block)
@@ -83,7 +95,7 @@ def parse_modinput_configs(config_str):
     @return: meta_config and stanza_config
     """
 
-    import xml.dom.minidom as xdm
+    import defusedxml.minidom as xdm
 
     meta_configs = {
         "server_host": None,
